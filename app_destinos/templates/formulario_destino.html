@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ titulo }} | Viajes{% endblock %} {# Cambiado el título #}
+
+{% block contenido %}
+<h2>{{ titulo }}</h2>
+<form method="post" enctype="multipart/form-data" class="form-styled">
+    {% csrf_token %}
+    {# form.as_p se mantiene porque Django lo maneja automáticamente #}
+    {{ form.as_p }} 
+    <div class="actions">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        {# CORREGIDA la URL a app_destinos:listar_destinos #}
+        <a href="{% url 'app_destinos:listar_destinos' %}" class="btn">Cancelar</a> 
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block titulo %}Eliminar Destino | Viajes{% endblock %} {# Cambiado el título #}
+
+{% block contenido %}
+<h2>¿Estás seguro de que quieres borrar el destino "{{ destino.nombre_ciudad }}"?</h2> {# Cambiado a destino.nombre_ciudad #}
+<p>Esta acción eliminará también todos los paquetes turísticos asociados y no se puede deshacer.</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, Borrar</button>
+        {# CORREGIDA la URL a app_destinos:detalle_destino #}
+        <a href="{% url 'app_destinos:detalle_destino' destino.id %}" class="btn">Cancelar</a> 
+    </div>
+</form>
+{% endblock %}

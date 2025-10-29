@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block titulo %}Destinos | Paquetes de Turismo{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h2>Destinos Registrados</h2>
+    <a href="{% url 'app_destinos:crear_destino' %}" class="btn btn-primary">+ Agregar Destino</a>
+</div>
+
+<ul class="artist-grid">
+    {% for destino in destinos %}
+    <li class="artist-card">
+        <a href="{% url 'app_destinos:detalle_destino' destino.id %}">
+            {% if destino.foto_destino %}
+                <img src="{{ destino.foto_destino.url }}" alt="Foto de {{ destino.nombre_ciudad }}" class="artist-img">
+            {% else %}
+                <div class="artist-placeholder">🌎</div> {# Cambiado de 🎵 a 🌎 para contexto #}
+            {% endif %}
+            
+            <h3>{{ destino.nombre_ciudad }}</h3>
+            
+            {# INICIO DE LOS CAMPOS SOLICITADOS DEBAJO DEL NOMBRE #}
+            
+            {# Este campo ya existía, CORREGIDO a destino.pais #}
+            <p class="artist-nationality">País: {{ destino.pais }}</p> 
+            
+            <p>Continente: {{ destino.continente }}</p>
+            <p>Moneda Local: {{ destino.moneda_local }}</p>
+            <p>Descripción Corta: {{ destino.descripcion_corta }}</p>
+            
+            {# FIN DE LOS CAMPOS SOLICITADOS #}
+
+        </a>
+    </li>
+    {% empty %}
+    <li class="no-artists">No hay destinos registrados.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

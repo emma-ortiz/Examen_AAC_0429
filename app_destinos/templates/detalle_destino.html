@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ destino.nombre_ciudad }} | Viajes{% endblock %} {# Cambiado a destino.nombre_ciudad #}
+
+{% block contenido %}
+<article class="destino-detail">
+    <div class="destino-banner">
+        {# Usando el campo foto_destino #}
+        {% if destino.foto_destino %}
+            <img src="{{ destino.foto_destino.url }}" alt="Foto de {{ destino.nombre_ciudad }}" class="detail-photo">
+        {% else %}
+            <div class="detail-placeholder">🌎</div>
+        {% endif %}
+        <div class="destino-info">
+            <h1>{{ destino.nombre_ciudad }}</h1> {# Cambiado a destino.nombre_ciudad #}
+            <h3>{{ destino.pais }} - {{ destino.continente }}</h3> {# Mostrando País y Continente #}
+            <p>Moneda Local: {{ destino.moneda_local }}</p>
+            <p>{{ destino.descripcion_corta }}</p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        {# CORREGIDA la URL a app_destinos:editar_destino #}
+        <a href="{% url 'app_destinos:editar_destino' destino.id %}" class="btn btn-secondary">✏️ Editar</a>
+        {# CORREGIDA la URL a app_destinos:borrar_destino #}
+        <a href="{% url 'app_destinos:borrar_destino' destino.id %}" class="btn btn-danger">🗑️ Borrar</a>
+    </div>
+
+    <section class="paquetes-section">
+        <h2>Paquetes Turísticos Disponibles</h2> {# Cambiado de "Canciones" #}
+        {% if paquetes %} {# Usando la variable 'paquetes' que se pasa desde views.py #}
+        <ul class="paquete-list">
+            {% for paquete in paquetes %} {# Cambiado a 'paquete' #}
+            <li>
+                <strong>{{ paquete.nombre_paquete }}</strong>: 
+                {{ paquete.duracion_dias }} días, 
+                Precio Base: ${{ paquete.precio_base }},
+                {% if paquete.incluye_vuelo %}
+                    (Incluye Vuelo)
+                {% else %}
+                    (Vuelo No Incluido)
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">Aún no hay paquetes turísticos registrados para este destino.</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

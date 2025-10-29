@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Agencia De Viajes{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="wrapper">
+        <header class="main-header">
+            {# CORREGIDO: URL al listado de destinos #}
+            <h1><a href="{% url 'app_destinos:listar_destinos' %}">Paquetes de Turismo</a></h1> 
+            <nav class="main-nav">
+                {# CORREGIDO: Enlace al listado de destinos #}
+                <a href="{% url 'app_destinos:listar_destinos' %}">Destinos</a> 
+                {# CORREGIDO: Enlace a la creación de destinos #}
+                <a href="{% url 'app_destinos:crear_destino' %}">➕ Nuevo</a> 
+            </nav>
+        </header>
+
+        <main class="main-content">
+            {% block contenido %}{% endblock %}
+        </main>
+
+        <footer class="main-footer">
+            <p>© 2025 Paquetes de Turismo - Aplicación educativa de Django</p>
+        </footer>
+    </div>
+</body>
+</html>
